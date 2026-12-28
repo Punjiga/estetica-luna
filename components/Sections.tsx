@@ -1,10 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { SERVICES, STYLISTS, GALLERY_IMAGES, TESTIMONIALS } from '../constants';
 import { Clock, MapPin, Phone, Mail, Facebook, Instagram, X, Star, Quote } from 'lucide-react';
 
 // --- Hero Section ---
 export const Hero = () => {
+    const { t } = useLanguage();
     const { scrollY } = useScroll();
     const y = useTransform(scrollY, [0, 500], [0, 250]);
 
@@ -29,7 +31,7 @@ export const Hero = () => {
                     transition={{ duration: 0.8 }}
                     className="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight"
                 >
-                    Tu belleza, <span className="text-primary italic">nuestra pasión</span>
+                    {t.beauty} <span className="text-primary italic">{t.passion}</span>
                 </motion.h1>
                 <motion.p
                     initial={{ opacity: 0, y: 50 }}
@@ -37,7 +39,7 @@ export const Hero = () => {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="text-lg md:text-2xl font-light mb-10 max-w-2xl mx-auto text-gray-100"
                 >
-                    Descubre la experiencia de belleza más completa y exclusiva en Cartago.
+                    {t.intro}
                 </motion.p>
                 <motion.button
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -48,7 +50,7 @@ export const Hero = () => {
                     onClick={scrollToBooking}
                     className="relative overflow-hidden bg-accent text-white px-10 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all tracking-wide group"
                 >
-                    <span className="relative z-10 group-hover:tracking-wider transition-all duration-300">Reservar Cita Ahora</span>
+                    <span className="relative z-10 group-hover:tracking-wider transition-all duration-300">{t.cta}</span>
                     <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
                 </motion.button>
             </div>
@@ -58,6 +60,7 @@ export const Hero = () => {
 
 // --- Services Section ---
 export const Services = () => {
+    const { t, language } = useLanguage();
     return (
         <section id="services" className="py-24 bg-secondary">
             <div className="container mx-auto px-4">
@@ -67,7 +70,7 @@ export const Services = () => {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="font-serif text-4xl font-bold text-dark mb-4">Nuestros Servicios</h2>
+                    <h2 className="font-serif text-4xl font-bold text-dark mb-4">{t.ourServices}</h2>
                     <div className="w-20 h-1 bg-accent mx-auto rounded-full" />
                 </motion.div>
 
@@ -84,11 +87,11 @@ export const Services = () => {
                             <div className="relative h-full w-full transition-transform duration-500 transform-style-3d group-hover:rotate-y-12">
                                 <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-lg bg-white">
                                     <div className="h-3/5 overflow-hidden">
-                                        <img src={service.image} alt={service.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+                                        <img src={service.image} alt={service.name[language]} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
                                     </div>
                                     <div className="p-6 h-2/5 flex flex-col justify-between relative z-10 bg-white">
                                         <div className="transition-transform duration-700 ease-out group-hover:-translate-y-4">
-                                            <h3 className="font-serif text-xl font-bold text-dark">{service.name}</h3>
+                                            <h3 className="font-serif text-xl font-bold text-dark">{service.name[language]}</h3>
                                             <div className="flex justify-between items-center mt-2 text-sm text-gray-500">
                                                 <span>{service.duration} min</span>
                                                 <span className="font-bold text-accent text-lg">₡{service.price.toLocaleString()}</span>
@@ -99,7 +102,7 @@ export const Services = () => {
                                                 onClick={() => document.getElementById('booking-section')?.scrollIntoView({ behavior: 'smooth' })}
                                                 className="w-full bg-dark text-white py-3 rounded-xl font-medium relative overflow-hidden group/btn transition-all duration-300 hover:shadow-lg mt-2"
                                             >
-                                                <span className="relative z-10 group-hover/btn:text-white transition-colors">Reservar</span>
+                                                <span className="relative z-10 group-hover/btn:text-white transition-colors">{t.book}</span>
                                                 <div className="absolute inset-0 bg-accent translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-out" />
                                             </button>
                                         </div>
@@ -116,6 +119,7 @@ export const Services = () => {
 
 // --- Staff Section ---
 export const Staff = () => {
+    const { t, language } = useLanguage();
     const { scrollYProgress } = useScroll();
     const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
@@ -128,8 +132,8 @@ export const Staff = () => {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="font-serif text-4xl font-bold text-dark mb-4">Nuestro Equipo</h2>
-                    <p className="text-gray-500 max-w-xl mx-auto">Profesionales apasionadas por resaltar tu belleza natural con las mejores técnicas.</p>
+                    <h2 className="font-serif text-4xl font-bold text-dark mb-4">{t.ourTeam}</h2>
+                    <p className="text-gray-500 max-w-xl mx-auto">{t.teamIntro}</p>
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -149,8 +153,8 @@ export const Staff = () => {
                                 <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:animate-[shine_1s_ease-in-out]" />
                             </div>
                             <h3 className="font-serif text-2xl font-bold text-dark">{stylist.name}</h3>
-                            <p className="text-accent font-medium mb-3">{stylist.specialty}</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">{stylist.description}</p>
+                            <p className="text-accent font-medium mb-3">{stylist.specialty[language]}</p>
+                            <p className="text-gray-500 text-sm leading-relaxed">{stylist.description[language]}</p>
                         </motion.div>
                     ))}
                 </div>
@@ -161,6 +165,7 @@ export const Staff = () => {
 
 // --- Gallery Section ---
 export const Gallery = () => {
+    const { t } = useLanguage();
     const { scrollYProgress } = useScroll();
     const y1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
     const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
@@ -169,7 +174,7 @@ export const Gallery = () => {
     return (
         <section id="gallery" className="py-24 bg-secondary">
             <div className="container mx-auto px-4">
-                <h2 className="font-serif text-4xl font-bold text-dark mb-12 text-center">Nuestros Trabajos</h2>
+                <h2 className="font-serif text-4xl font-bold text-dark mb-12 text-center">{t.work}</h2>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 lg:gap-8">
                     {GALLERY_IMAGES.map((img, idx) => (
@@ -183,10 +188,10 @@ export const Gallery = () => {
                             className="relative aspect-square rounded-2xl overflow-hidden cursor-zoom-in group"
                             onClick={() => setLightboxImg(img)}
                         >
-                            <img src={img} alt="Gallery work" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" loading="lazy" />
+                            <img src={img} alt={`${t.salonPhoto} ${idx + 1}`} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" loading="lazy" />
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                 <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white scale-0 group-hover:scale-100 transition-transform duration-300">
-                                    <span className="font-serif italic">Ver</span>
+                                    <span className="font-serif italic">{t.view}</span>
                                 </div>
                             </div>
                         </motion.div>
@@ -208,10 +213,11 @@ export const Gallery = () => {
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.9, opacity: 0 }}
                             src={lightboxImg}
+                            alt={t.salonPhoto}
                             className="max-w-[90vw] max-h-[85vh] w-auto h-auto object-contain rounded-lg shadow-2xl"
                             onClick={(e) => e.stopPropagation()} // Prevent closing when clicking image
                         />
-                        <button className="absolute top-4 right-4 md:top-8 md:right-8 text-white/50 hover:text-white transition-colors p-2">
+                        <button aria-label={t.close} className="absolute top-4 right-4 md:top-8 md:right-8 text-white/50 hover:text-white transition-colors p-2">
                             <X size={32} />
                         </button>
                     </motion.div>
@@ -223,6 +229,7 @@ export const Gallery = () => {
 
 // --- Testimonials Section ---
 export const Testimonials = () => {
+    const { t, language } = useLanguage();
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
@@ -241,7 +248,7 @@ export const Testimonials = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" />
 
             <div className="container mx-auto px-4 relative z-10">
-                <h2 className="font-serif text-4xl font-bold text-dark mb-16 text-center">Clientes Felices</h2>
+                <h2 className="font-serif text-4xl font-bold text-dark mb-16 text-center">{t.happyClients}</h2>
 
                 <div className="relative max-w-4xl mx-auto">
                     <div className="overflow-hidden py-12 px-4">
@@ -259,7 +266,7 @@ export const Testimonials = () => {
                                     {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="#D4AF37" />)}
                                 </div>
                                 <div className="min-h-[120px] flex items-center justify-center">
-                                    <p className="text-gray-600 mb-8 italic text-xl md:text-2xl leading-relaxed relative z-10 font-serif">"{TESTIMONIALS[index].text}"</p>
+                                    <p className="text-gray-600 mb-8 italic text-xl md:text-2xl leading-relaxed relative z-10 font-serif">"{TESTIMONIALS[index].text[language]}"</p>
                                 </div>
                                 <div className="flex flex-col items-center gap-3">
                                     <img src={TESTIMONIALS[index].image} alt={TESTIMONIALS[index].name} className="w-16 h-16 rounded-full object-cover border-4 border-white shadow-md" />
@@ -270,10 +277,10 @@ export const Testimonials = () => {
                     </div>
 
                     {/* Controls */}
-                    <button onClick={prev} className="absolute left-0 top-1/2 -translate-y-1/2 p-2 hover:bg-gray-100 rounded-full transition-colors hidden md:block">
+                    <button aria-label={t.previousReview} onClick={prev} className="absolute left-0 top-1/2 -translate-y-1/2 p-2 hover:bg-gray-100 rounded-full transition-colors hidden md:block">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
                     </button>
-                    <button onClick={next} className="absolute right-0 top-1/2 -translate-y-1/2 p-2 hover:bg-gray-100 rounded-full transition-colors hidden md:block">
+                    <button aria-label={t.nextReview} onClick={next} className="absolute right-0 top-1/2 -translate-y-1/2 p-2 hover:bg-gray-100 rounded-full transition-colors hidden md:block">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
                     </button>
 
@@ -282,6 +289,8 @@ export const Testimonials = () => {
                         {TESTIMONIALS.map((_, i) => (
                             <button
                                 key={i}
+                                aria-label={`${t.review} ${i + 1}`}
+                                aria-pressed={i === index}
                                 onClick={() => setIndex(i)}
                                 className={`w-3 h-3 rounded-full transition-all duration-300 ${i === index ? 'bg-accent w-6' : 'bg-gray-300'}`}
                             />
@@ -295,6 +304,7 @@ export const Testimonials = () => {
 
 // --- Contact Section ---
 export const Contact = () => {
+    const { t } = useLanguage();
     return (
         <section id="contact" className="py-24 bg-light">
             <div className="container mx-auto px-4">
@@ -305,8 +315,8 @@ export const Contact = () => {
                         viewport={{ once: true }}
                         className="space-y-8"
                     >
-                        <h2 className="font-serif text-4xl font-bold text-dark">Visítanos</h2>
-                        <p className="text-gray-600">Estamos ubicados en el corazón de Cartago. Un oasis de tranquilidad para tu cuidado personal.</p>
+                        <h2 className="font-serif text-4xl font-bold text-dark">{t.visit}</h2>
+                        <p className="text-gray-600">{t.visitIntro}</p>
 
                         <div className="space-y-6">
                             <div className="flex items-center gap-4 group cursor-pointer">
@@ -314,8 +324,8 @@ export const Contact = () => {
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">Dirección</h4>
-                                    <p className="text-gray-500 group-hover:text-accent transition-colors duration-300">200 metros norte de la Basílica, Cartago</p>
+                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">{t.address}</h4>
+                                    <p className="text-gray-500 group-hover:text-accent transition-colors duration-300">{t.addressLine}</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-4 group cursor-pointer">
@@ -323,7 +333,7 @@ export const Contact = () => {
                                     <Phone size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">Teléfono</h4>
+                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">{t.phone}</h4>
                                     <p className="text-gray-500 group-hover:text-accent transition-colors duration-300">+506 2222-3333</p>
                                 </div>
                             </div>
@@ -332,15 +342,15 @@ export const Contact = () => {
                                     <Clock size={24} />
                                 </div>
                                 <div>
-                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">Horario</h4>
-                                    <p className="text-gray-500 group-hover:text-accent transition-colors duration-300">Lun-Vie: 9am - 6pm | Sáb: 9am - 4pm</p>
+                                    <h4 className="font-bold text-dark group-hover:text-accent transition-colors duration-300">{t.hours}</h4>
+                                    <p className="text-gray-500 group-hover:text-accent transition-colors duration-300">{t.openingHours}</p>
                                 </div>
                             </div>
                         </div>
 
                         <div className="flex gap-4">
                             {[Instagram, Facebook].map((Icon, i) => (
-                                <a key={i} href="https://srstudio.vercel.app/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-dark text-white flex items-center justify-center hover:bg-accent hover:rotate-[360deg] transition-all duration-500">
+                                <a key={i} aria-label={i === 0 ? "Instagram" : "Facebook"} href="https://srstudio.vercel.app/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-dark text-white flex items-center justify-center hover:bg-accent hover:rotate-[360deg] transition-all duration-500">
                                     <Icon size={20} />
                                 </a>
                             ))}
@@ -354,6 +364,7 @@ export const Contact = () => {
                         className="h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white"
                     >
                         <iframe
+                            title={t.map}
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.136279930602!2d-83.91890368520775!3d9.86595599294247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0dfe6d110996b%3A0x6b69b2d97858c7e0!2sBas%C3%ADlica%20de%20Nuestra%20Se%C3%B1ora%20de%20los%20%C3%81ngeles!5e0!3m2!1sen!2scr!4v1677700000000!5m2!1sen!2scr"
                             width="100%"
                             height="100%"

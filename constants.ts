@@ -3,7 +3,7 @@ import { Service, Stylist, Testimonial } from './types';
 export const SERVICES: Service[] = [
   {
     id: 's1',
-    name: 'Manicure & Pedicure',
+    name: { es: 'Manicure & Pedicure', en: 'Manicure & Pedicure' },
     duration: 45,
     price: 15000,
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80',
@@ -11,7 +11,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 's2',
-    name: 'Tratamiento Capilar',
+    name: { es: 'Tratamiento Capilar', en: 'Hair Treatment' },
     duration: 90,
     price: 35000,
     image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
@@ -19,7 +19,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 's3',
-    name: 'Maquillaje Profesional',
+    name: { es: 'Maquillaje Profesional', en: 'Professional Makeup' },
     duration: 60,
     price: 25000,
     image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80',
@@ -27,7 +27,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 's4',
-    name: 'Diseño de Cejas & Pestañas',
+    name: { es: 'Diseño de Cejas & Pestañas', en: 'Brow & Lash Styling' },
     duration: 30,
     price: 12000,
     image: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&q=80',
@@ -39,23 +39,23 @@ export const STYLISTS: Stylist[] = [
   {
     id: 'st1',
     name: 'María González',
-    specialty: 'Cabello y Keratina',
+    specialty: { es: 'Cabello y Keratina', en: 'Hair & Keratin Treatments' },
     image: 'https://images.unsplash.com/photo-1595475207225-428b62bda831?w=800&q=80',
-    description: 'Especialista en tratamientos regenerativos y colorimetría avanzada.'
+    description: { es: 'Especialista en tratamientos regenerativos y colorimetría avanzada.', en: 'Specializes in restorative hair treatments and advanced color techniques.' }
   },
   {
     id: 'st2',
     name: 'Ana Rodríguez',
-    specialty: 'Uñas y Nail Art',
+    specialty: { es: 'Uñas y Nail Art', en: 'Nails & Nail Art' },
     image: 'https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=800&q=80',
-    description: 'Artista certificada en diseño de uñas acrílicas y esculpidas.'
+    description: { es: 'Artista certificada en diseño de uñas acrílicas y esculpidas.', en: 'Certified nail artist specializing in acrylics and sculpted nails.' }
   },
   {
     id: 'st3',
     name: 'Sofía Morales',
-    specialty: 'Maquillaje Profesional',
+    specialty: { es: 'Maquillaje Profesional', en: 'Professional Makeup' },
     image: 'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=800&q=80',
-    description: 'Maquilladora de eventos y novias con 5 años de experiencia.'
+    description: { es: 'Maquilladora de eventos y novias con 5 años de experiencia.', en: 'Bridal and event makeup artist with five years of experience.' }
   }
 ];
 
@@ -72,21 +72,21 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
     name: 'Laura Jiménez',
-    text: 'Excelente servicio y atención. María hizo un trabajo increíble con mi keratina. Super recomendado!',
+    text: { es: 'Excelente servicio y atención. María hizo un trabajo increíble con mi keratina. Super recomendado!', en: 'Such attentive service! María did an incredible job with my keratin treatment. Highly recommended!' },
     rating: 5,
     image: 'https://randomuser.me/api/portraits/women/44.jpg'
   },
   {
     id: 't2',
     name: 'Carolina Vega',
-    text: 'El mejor lugar para consentirse en Cartago. Ana es una artista con las uñas. Siempre salgo feliz.',
+    text: { es: 'El mejor lugar para consentirse en Cartago. Ana es una artista con las uñas. Siempre salgo feliz.', en: 'The best place to treat yourself in Cartago. Ana is an artist with nails. I always leave happy.' },
     rating: 5,
     image: 'https://randomuser.me/api/portraits/women/68.jpg'
   },
   {
     id: 't3',
     name: 'Valeria Morales',
-    text: 'Ambiente súper profesional y relajante. El sistema de reservas online es muy conveniente. Volveré!',
+    text: { es: 'Ambiente súper profesional y relajante. El sistema de reservas online es muy conveniente. Volveré!', en: 'So professional and relaxing. Booking online was really convenient. I’ll be back!' },
     rating: 5,
     image: 'https://randomuser.me/api/portraits/women/90.jpg'
   }

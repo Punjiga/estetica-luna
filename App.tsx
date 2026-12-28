@@ -2,10 +2,31 @@ import React, { useState, useEffect } from 'react';
 import { BookingProvider } from './context/BookingContext';
 import { Hero, Services, Staff, Gallery, Testimonials, Contact } from './components/Sections';
 import { BookingWizard } from './components/BookingWizard';
-import { Menu, X, Scissors } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { useLanguage } from './context/LanguageContext';
 import { AnimatePresence, motion } from 'framer-motion';
 
+const LanguageSwitch = ({ light }: { light: boolean }) => {
+    const { language, setLanguage, t } = useLanguage();
+    return (
+        <div role="group" aria-label={t.language}
+            className={`inline-flex items-center rounded-full border p-0.5 shrink-0 ${light ? 'border-gray-300 bg-white text-gray-600' : 'border-white/40 bg-black/30 text-white'}`}>
+            {(['es', 'en'] as const).map(code => (
+                <button key={code} type="button" lang={code}
+                    title={code === 'es' ? 'Español' : 'English'}
+                    aria-label={code === 'es' ? 'Español' : 'English'}
+                    aria-pressed={code === language}
+                    onClick={() => setLanguage(code)}
+                    className={`rounded-full text-xs tracking-wide font-semibold h-9 w-10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${code === language ? 'bg-accent text-dark' : 'hover:underline'}`}>
+                    {code.toUpperCase()}
+                </button>
+            ))}
+        </div>
+    );
+};
+
 const Navbar = () => {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -16,11 +37,11 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Inicio', href: '#home' },
-        { name: 'Servicios', href: '#services' },
-        { name: 'Equipo', href: '#team' },
-        { name: 'Galería', href: '#gallery' },
-        { name: 'Contacto', href: '#contact' },
+        { name: t.home, href: '#home' },
+        { name: t.services, href: '#services' },
+        { name: t.team, href: '#team' },
+        { name: t.gallery, href: '#gallery' },
+        { name: t.contact, href: '#contact' },
     ];
 
     return (
@@ -31,10 +52,10 @@ const Navbar = () => {
                 </a>
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden md:flex items-center gap-4 lg:gap-8">
                     {navLinks.map(link => (
                         <a
-                            key={link.name}
+                            key={link.href}
                             href={link.href}
                             className={`text-sm font-medium relative group ${isScrolled ? 'text-gray-600' : 'text-gray-100'} hover:text-accent transition-colors`}
                         >
@@ -46,19 +67,21 @@ const Navbar = () => {
                         href="#booking-section"
                         className="relative overflow-hidden bg-accent text-white px-6 py-2 rounded-full font-semibold transition-all shadow-md group"
                     >
-                        <span className="relative z-10 group-hover:text-white transition-colors duration-300">Reservar Cita</span>
+                        <span className="relative z-10 group-hover:text-white transition-colors duration-300">{t.bookAppointment}</span>
                         <div className="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-[#b5952f]/80"></div>
                     </a>
+                    <LanguageSwitch light={isScrolled} />
                 </div>
 
                 {/* Mobile Toggle */}
-                <button
-                    className={`md:hidden fixed right-4 z-50 transition-all duration-300 ${isScrolled ? 'text-accent top-[34px]' : 'text-white top-[42px]'}`}
-                    onClick={() => setIsOpen(true)}
-                    style={{ right: 'max(1rem, env(safe-area-inset-right))' }}
-                >
-                    <Menu size={28} />
-                </button>
+                <div className="md:hidden ml-auto mr-1 flex items-center gap-4">
+                    <LanguageSwitch light={isScrolled} />
+                    <button type="button" aria-label={t.openMenu} aria-expanded={isOpen}
+                        className={`p-1 transition-colors ${isScrolled ? 'text-accent' : 'text-white'}`}
+                        onClick={() => setIsOpen(true)}>
+                        <Menu size={28} />
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Menu */}
@@ -69,19 +92,20 @@ const Navbar = () => {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: '100%' }}
                         transition={{ type: "tween", duration: 0.3 }}
-                        className="fixed inset-0 bg-dark/95 backdrop-blur-xl z-50 flex flex-col items-center justify-center space-y-8 h-[100dvh]"
+                        className="fixed inset-0 bg-dark/95 backdrop-blur-xl z-50 flex flex-col items-center gap-6 py-24 overflow-y-auto h-[100dvh]"
                     >
-                        <button className="absolute top-6 right-6 text-white hover:text-accent" onClick={() => setIsOpen(false)}>
+                        <div className="absolute left-4 top-6"><LanguageSwitch light={false} /></div>
+                        <button aria-label={t.closeMenu} className="absolute top-6 right-6 text-white hover:text-accent" onClick={() => setIsOpen(false)}>
                             <X size={32} />
                         </button>
                         {navLinks.map((link, i) => (
                             <motion.a
-                                key={link.name}
+                                key={link.href}
                                 href={link.href}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="font-serif text-3xl font-bold text-white hover:text-accent"
+                                className={`font-serif text-3xl font-bold text-white hover:text-accent ${i === 0 ? 'mt-auto' : ''}`}
                                 onClick={() => setIsOpen(false)}
                             >
                                 {link.name}
@@ -93,9 +117,9 @@ const Navbar = () => {
                             transition={{ delay: 0.5 }}
                             href="#booking-section"
                             onClick={() => setIsOpen(false)}
-                            className="mt-8 bg-accent text-white px-10 py-4 rounded-full text-xl font-bold"
+                            className="mb-auto bg-accent text-white px-10 py-4 rounded-full text-xl font-bold"
                         >
-                            Reservar Ahora
+                            {t.bookNow}
                         </motion.a>
                     </motion.div>
                 )}
@@ -105,6 +129,7 @@ const Navbar = () => {
 };
 
 const Footer = () => {
+    const { t } = useLanguage();
     const [showPolicy, setShowPolicy] = useState(false);
 
     return (
@@ -119,20 +144,23 @@ const Footer = () => {
                             <img src="/logo.png" alt="Estética Luna" className="h-14 w-auto brightness-0 invert transition-transform duration-300 group-hover:scale-110" />
                             <h3 className="font-serif text-2xl font-bold group-hover:text-accent transition-colors">Estética Luna</h3>
                         </div>
-                        <p className="text-gray-400">Tu destino de belleza en Cartago. Expertos en realzar tu esencia natural con los mejores productos y técnicas.</p>
+                        <p className="text-gray-400">{t.footer}</p>
                     </div>
                     <div>
-                        <h4 className="font-bold text-lg mb-6">Enlaces Rápidos</h4>
+                        <h4 className="font-bold text-lg mb-6">{t.links}</h4>
                         <ul className="space-y-3 text-gray-400">
-                            {['Servicios', 'Equipo', 'Galería', 'Reservar Cita', 'Contacto'].map(link => (
-                                <li key={link}>
-                                    <a href="#" className="hover:text-accent hover:pl-2 transition-all duration-300 inline-block">{link}</a>
+                            {[
+                                [t.services, '#services'], [t.team, '#team'], [t.gallery, '#gallery'],
+                                [t.bookAppointment, '#booking-section'], [t.contact, '#contact'],
+                            ].map(([link, href]) => (
+                                <li key={href}>
+                                    <a href={href} className="hover:text-accent hover:pl-2 transition-all duration-300 inline-block">{link}</a>
                                 </li>
                             ))}
                         </ul>
                     </div>
                     <div>
-                        <h4 className="font-bold text-lg mb-6">Contáctanos</h4>
+                        <h4 className="font-bold text-lg mb-6">{t.contactUs}</h4>
                         <ul className="space-y-4 text-gray-400">
                             <li>
                                 <a href="tel:+50622223333" className="hover:text-accent transition-colors duration-300 flex items-center gap-2 group">
@@ -145,20 +173,20 @@ const Footer = () => {
                                 </a>
                             </li>
                             <li>
-                                <span className="hover:text-accent transition-colors duration-300 cursor-default block hover:translate-x-1 transition-transform">Cartago Centro, Costa Rica</span>
+                                <span className="hover:text-accent transition-colors duration-300 cursor-default block hover:translate-x-1 transition-transform">{t.location}</span>
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div className="pt-8 text-center text-gray-500 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p>© 2026 Estética Luna - Todos los derechos reservados</p>
+                    <p>© 2026 Estética Luna - {t.rights}</p>
                     <a
                         href="https://srstudio.vercel.app/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-400 hover:text-accent font-bold uppercase tracking-wider text-xs border-b border-transparent hover:border-accent transition-all duration-300 pb-0.5"
                     >
-                        Realizado por SR STUDIO
+                        {t.credit}
                     </a>
                 </div>
             </div>
@@ -179,17 +207,17 @@ const Footer = () => {
                             className="bg-white text-dark p-8 rounded-2xl max-w-md relative"
                             onClick={e => e.stopPropagation()}
                         >
-                            <h3 className="font-serif text-2xl font-bold mb-4">Política de Cancelación</h3>
+                            <h3 className="font-serif text-2xl font-bold mb-4">{t.policy}</h3>
                             <div className="max-h-[60vh] overflow-y-auto space-y-4 text-gray-600">
-                                <p>Entendemos que pueden surgir imprevistos. Para respetar el tiempo de nuestras estilistas y otros clientes, solicitamos seguir estas pautas:</p>
+                                <p>{t.policyIntro}</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li>Las citas deben cancelarse con al menos <strong>24 horas</strong> de anticipación.</li>
-                                    <li>Cancelaciones con menos tiempo podrían aplicar un cargo del 50% en tu próxima visita.</li>
-                                    <li>Si llegas más de 15 minutos tarde, tu cita podría ser reprogramada o acortada.</li>
+                                    <li>{t.policyNotice}</li>
+                                    <li>{t.policyCharge}</li>
+                                    <li>{t.policyLate}</li>
                                 </ul>
-                                <p className="text-sm mt-4 bg-gray-100 p-3 rounded-lg">Para reagendar o cancelar, contacta al +506 2222-3333 o responde al email de confirmación.</p>
+                                <p className="text-sm mt-4 bg-gray-100 p-3 rounded-lg">{t.policyContact}</p>
                             </div>
-                            <button onClick={() => setShowPolicy(false)} className="absolute top-4 right-4 text-gray-400 hover:text-dark">
+                            <button aria-label={t.close} onClick={() => setShowPolicy(false)} className="absolute top-4 right-4 text-gray-400 hover:text-dark">
                                 <X size={24} />
                             </button>
                         </motion.div>
@@ -201,6 +229,7 @@ const Footer = () => {
 };
 
 const App = () => {
+    const { t } = useLanguage();
     return (
         <BookingProvider>
             <div className="font-sans text-dark bg-white selection:bg-accent selection:text-white overflow-x-hidden w-full relative">
@@ -218,9 +247,9 @@ const App = () => {
                         <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white to-transparent" />
                         <div className="container mx-auto px-4 relative z-10">
                             <div className="text-center mb-16">
-                                <span className="text-accent font-bold tracking-widest uppercase text-sm">Reserva Online</span>
-                                <h2 className="font-serif text-4xl md:text-5xl font-bold mt-2 mb-6">Agenda tu Momento</h2>
-                                <p className="text-gray-500 max-w-xl mx-auto">Selecciona tu servicio, tu estilista favorita y el horario que mejor te convenga en unos simples pasos.</p>
+                                <span className="text-accent font-bold tracking-widest uppercase text-sm">{t.booking}</span>
+                                <h2 className="font-serif text-4xl md:text-5xl font-bold mt-2 mb-6">{t.schedule}</h2>
+                                <p className="text-gray-500 max-w-xl mx-auto">{t.scheduleDetails}</p>
                             </div>
                             <BookingWizard />
                         </div>

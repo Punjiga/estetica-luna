@@ -1,6 +1,9 @@
+export type Language = 'es' | 'en';
+type LocalizedText = Record<Language, string>;
+
 export interface Service {
   id: string;
-  name: string;
+  name: LocalizedText;
   duration: number; // minutes
   price: number; // colones
   image: string;
@@ -10,9 +13,9 @@ export interface Service {
 export interface Stylist {
   id: string;
   name: string;
-  specialty: string;
+  specialty: LocalizedText;
   image: string;
-  description: string;
+  description: LocalizedText;
 }
 
 export interface TimeSlot {
@@ -43,7 +46,7 @@ export type BookingStep = 1 | 2 | 3 | 4 | 5;
 export interface Testimonial {
   id: string;
   name: string;
-  text: string;
+  text: LocalizedText;
   rating: number;
   image: string;
 }
